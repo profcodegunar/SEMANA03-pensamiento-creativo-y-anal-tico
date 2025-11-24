@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habilidades de Pensamiento Crítico - SENATI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // PSICOLOGÍA DEL COLOR APLICADA
+                        'azul-confianza': '#1E3A8A',    // Azul oscuro - transmite confianza, profesionalismo y estabilidad
+                        'azul-calma': '#3B82F6',        // Azul medio - genera sensación de calma y concentración
+                        'azul-claridad': '#60A5FA',     // Azul claro - facilita la comprensión y claridad mental
+                        'gris-neutral': '#6B7280',      // Gris - equilibrio visual, no distrae del contenido
+                        'gris-profundo': '#374151',     // Gris oscuro - seriedad académica sin ser agresivo
+                        'verde-crecimiento': '#10B981', // Verde - representa crecimiento, aprendizaje y progreso
+                        'amarillo-insight': '#F59E0B',  // Amarillo - estimula la creatividad y el insight
+                        'rojo-energia': '#EF4444',      // Rojo - energía y acción, usado con moderación
+                        'purpura-innovacion': '#8B5CF6', // Púrpura - innovación y pensamiento abstracto
+                    },
+                    fontFamily: {
+                        // TIPOGRAFÍA ESTRATÉGICA
+                        'primary': ['Inter', 'sans-serif'],      // Para texto principal - alta legibilidad
+                        'heading': ['Poppins', 'sans-serif'],    // Para títulos - carácter amigable pero profesional
+                    },
+                    fontSize: {
+                        // JERARQUÍA TIPOGRÁFICA CLARA
+                        'display': ['3.5rem', { lineHeight: '1.1', fontWeight: '700' }],
+                        'title': ['2.5rem', { lineHeight: '1.2', fontWeight: '600' }],
+                        'subtitle': ['1.5rem', { lineHeight: '1.3', fontWeight: '500' }],
+                        'body-large': ['1.125rem', { lineHeight: '1.6', fontWeight: '400' }],
+                        'body': ['1rem', { lineHeight: '1.6', fontWeight: '400' }],
+                        'caption': ['0.875rem', { lineHeight: '1.5', fontWeight: '400' }],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* PRINCIPIOS DE DISEÑO VISUAL APLICADOS */
+        
+        /* Gradiente principal mejorado - mayor contraste */
+        .gradient-primary {
+            background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+        }
+        
+        /* Sombras sutiles - crean jerarquía visual sin distraer */
+        .elevation-soft {
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08), 0 1px 4px rgba(30, 58, 138, 0.04);
+        }
+        
+        /* Contador de pasos - gradiente cálido estimula acción */
+        .step-indicator {
+            background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+        }
+        
+        /* Espaciado vertical consistente - ritmo visual */
+        .section-spacing {
+            margin-bottom: 4rem;
+        }
+        
+        /* Estados de color por etapa - facilita comprensión */
+        .stage-preparation { background: linear-gradient(135deg, #3B82F6, #60A5FA); }
+        .stage-incubation { background: linear-gradient(135deg, #10B981, #34D399); }
+        .stage-illumination { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+        .stage-verification { background: linear-gradient(135deg, #8B5CF6, #A78BFA); }
+        
+        /* Tipografía responsiva */
+        @media (max-width: 768px) {
+            .responsive-title { font-size: 2rem; }
+            .responsive-subtitle { font-size: 1.25rem; }
+        }
+
+        /* Header con mejor contraste */
+        .header-solid {
+            background-color: #1E3A8A;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 font-primary text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    <!-- Header - CONTRASTE MEJORADO PARA MEJOR VISIBILIDAD -->
+    <header class="header-solid text-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <!-- Logo SENATI - MINIMALISMO FUNCIONAL -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <span class="text-azul-confianza text-xl font-black">S</span>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-heading font-bold tracking-wide text-white">SENATI</h1>
+                            <p class="text-azul-claridad text-sm font-light tracking-wider">Servicio Nacional de Adiestramiento en Trabajo Industrial</p>
+                        </div>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="hover:text-azul-claridad transition-colors font-medium text-base text-white">Inicio</a>
+                    <a href="#conceptos" class="hover:text-azul-claridad transition-colors font-medium text-base text-white">Conceptos</a>
+                    <a href="#proceso" class="hover:text-azul-claridad transition-colors font-medium text-base text-white">Proceso</a>
+                    <a href="#ejemplos" class="hover:text-azul-claridad transition-colors font-medium text-base text-white">Ejemplos</a>
+                    <a href="#practica" class="hover:text-azul-claridad transition-colors font-medium text-base text-white">Práctica</a>
+                </nav>
+                <button id="menuBtn" class="md:hidden text-white text-2xl font-bold bg-azul-calma bg-opacity-30 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-opacity-50 transition-all">
+                    ≡
+                </button>
+            </div>
+            <!-- Mobile menu - MEJORADO PARA MAYOR VISIBILIDAD -->
+            <nav id="mobileMenu" class="hidden md:hidden mt-6 pb-4 border-t border-azul-calma border-opacity-50">
+                <div class="flex flex-col space-y-4 pt-6 bg-azul-confianza rounded-lg mt-4 p-4 border border-azul-calma border-opacity-30">
+                    <a href="#inicio" class="hover:text-azul-claridad transition-colors text-white font-medium text-base py-3 px-4 rounded-lg hover:bg-azul-calma hover:bg-opacity-20 border border-transparent hover:border-azul-claridad hover:border-opacity-30">Inicio</a>
+                    <a href="#conceptos" class="hover:text-azul-claridad transition-colors text-white font-medium text-base py-3 px-4 rounded-lg hover:bg-azul-calma hover:bg-opacity-20 border border-transparent hover:border-azul-claridad hover:border-opacity-30">Conceptos</a>
+                    <a href="#proceso" class="hover:text-azul-claridad transition-colors text-white font-medium text-base py-3 px-4 rounded-lg hover:bg-azul-calma hover:bg-opacity-20 border border-transparent hover:border-azul-claridad hover:border-opacity-30">Proceso</a>
+                    <a href="#ejemplos" class="hover:text-azul-claridad transition-colors text-white font-medium text-base py-3 px-4 rounded-lg hover:bg-azul-calma hover:bg-opacity-20 border border-transparent hover:border-azul-claridad hover:border-opacity-30">Ejemplos</a>
+                    <a href="#practica" class="hover:text-azul-claridad transition-colors text-white font-medium text-base py-3 px-4 rounded-lg hover:bg-azul-calma hover:bg-opacity-20 border border-transparent hover:border-azul-claridad hover:border-opacity-30">Práctica</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section - MANTENIENDO GRADIENTE PARA IMPACTO VISUAL -->
+    <section id="inicio" class="gradient-primary text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-5xl mx-auto">
+                <!-- TIPOGRAFÍA JERÁRQUICA: Display > Title > Subtitle -->
+                <div class="mb-8">
+                    <div class="w-20 h-20 bg-white bg-opacity-20 rounded-3xl flex items-center justify-center mx-auto">
+                        <span class="text-white text-4xl font-black">PC</span>
+                    </div>
+                </div>
+                <h2 class="text-display font-heading font-bold mb-6 responsive-title">
+                    Habilidades de Pensamiento Crítico
+                </h2>
+                <p class="text-subtitle mb-4 text-blue-100 responsive-subtitle">
+                    Carrera: Diseño Gráfico Digital
+                </p>
+                <p class="text-body-large text-blue-200 mb-8 max-w-3xl mx-auto">
+                    Módulo Formativo: Desarrollo del pensamiento creativo y analítico aplicado al diseño visual
+                </p>
+                
+                <!-- CONCEPTO CLAVE: Contraste de contenido importante -->
+                <div class="inline-block bg-white bg-opacity-15 rounded-2xl px-8 py-4 backdrop-blur-sm">
+                    <p class="text-amarillo-insight font-medium text-body-large">
+                        "El diseño no es solo cómo se ve, sino cómo funciona" - Steve Jobs
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explicación de Fundamentos de Diseño Aplicados -->
+    <section class="py-16 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-title font-heading font-bold text-azul-confianza dark:text-azul-claridad mb-12 text-center">
+                    Fundamentos de Diseño Visual Aplicados
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Psicología del Color -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8">
+                        <div class="mb-6">
+                            <div class="w-16 h-16 bg-azul-confianza rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-2xl font-bold">P</span>
+                            </div>
+                            <h4 class="text-subtitle font-heading font-semibold text-center mb-4">
+                                Psicología del Color
+                            </h4>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-4 h-4 bg-azul-confianza rounded-full"></div>
+                                <p class="text-caption">
+                                    <strong>Azul:</strong> Confianza y estabilidad educativa
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-4 h-4 bg-verde-crecimiento rounded-full"></div>
+                                <p class="text-caption">
+                                    <strong>Verde:</strong> Crecimiento y progreso de aprendizaje
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-4 h-4 bg-amarillo-insight rounded-full"></div>
+                                <p class="text-caption">
+                                    <strong>Amarillo:</strong> Momentos de insight y creatividad
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-4 h-4 bg-purpura-innovacion rounded-full"></div>
+                                <p class="text-caption">
+                                    <strong>Púrpura:</strong> Innovación y pensamiento abstracto
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-azul-claridad bg-opacity-10 rounded-xl">
+                            <p class="text-caption text-gris-profundo dark:text-gray-300">
+                                <strong>Palabra clave:</strong> <em>Armonía cromática</em> - Los colores trabajan juntos 
+                                para facilitar la comprensión y reducir la fatiga visual durante el estudio.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tipografía Estratégica -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8">
+                        <div class="mb-6">
+                            <div class="w-16 h-16 bg-purpura-innovacion rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-2xl font-bold">T</span>
+                            </div>
+                            <h4 class="text-subtitle font-heading font-semibold text-center mb-4">
+                                Jerarquía Tipográfica
+                            </h4>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h5 class="font-heading text-body font-bold mb-1">Poppins (Títulos)</h5>
+                                <p class="text-caption text-gris-neutral">Personalidad amigable, mantiene profesionalismo</p>
+                            </div>
+                            <div>
+                                <h5 class="font-primary text-body font-medium mb-1">Inter (Texto Principal)</h5>
+                                <p class="text-caption text-gris-neutral">Máxima legibilidad para lectura prolongada</p>
+                            </div>
+                            <div>
+                                <h5 class="text-body font-bold mb-1">Tamaños Progresivos</h5>
+                                <p class="text-caption text-gris-neutral">Display → Title → Subtitle → Body → Caption</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-purpura-innovacion bg-opacity-10 rounded-xl">
+                            <p class="text-caption text-gris-profundo dark:text-gray-300">
+                                <strong>Palabra clave:</strong> <em>Escaneo cognitivo</em> - El diseño facilita que el ojo 
+                                encuentre rápidamente la información más importante.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16">
+        <!-- Conceptos Básicos -->
+        <section id="conceptos" class="section-spacing">
+            <h3 class="text-title font-heading font-bold text-azul-confianza dark:text-azul-claridad mb-12 text-center">
+                Conceptos Fundamentales del Pensamiento Crítico
+            </h3>
+            
+            <!-- Definiciones Core -->
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+                <!-- Pensamiento Crítico -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-azul-confianza rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl font-bold">C</span>
+                        </div>
+                        <h4 class="text-subtitle font-heading font-semibold text-center">
+                            Pensamiento Crítico
+                        </h4>
+                    </div>
+                    <p class="text-body text-gris-profundo dark:text-gray-300 mb-6 leading-relaxed">
+                        Proceso mental <strong>disciplinado</strong> que implica analizar, sintetizar y evaluar información 
+                        de manera activa y reflexiva para llegar a conclusiones fundamentadas.
+                    </p>
+                    
+                    <div class="bg-azul-claridad bg-opacity-10 rounded-xl p-4">
+                        <h5 class="font-semibold text-azul-confianza dark:text-azul-claridad mb-2">
+                            Palabras clave en diseño:
+                        </h5>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-azul-confianza text-white px-3 py-1 rounded-full text-caption">Análisis</span>
+                            <span class="bg-azul-confianza text-white px-3 py-1 rounded-full text-caption">Síntesis</span>
+                            <span class="bg-azul-confianza text-white px-3 py-1 rounded-full text-caption">Evaluación</span>
+                            <span class="bg-azul-confianza text-white px-3 py-1 rounded-full text-caption">Reflexión</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pensamiento Creativo -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                    <div class="mb-6">
+                        <div class="w-16 h-16 bg-amarillo-insight rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl font-bold">I</span>
+                        </div>
+                        <h4 class="text-subtitle font-heading font-semibold text-center">
+                            Pensamiento Creativo
+                        </h4>
+                    </div>
+                    <p class="text-body text-gris-profundo dark:text-gray-300 mb-6 leading-relaxed">
+                        Capacidad de generar ideas <strong>originales</strong>, innovadoras y útiles para resolver 
+                        problemas de comunicación visual de maneras nuevas y significativas.
+                    </p>
+                    
+                    <div class="bg-amarillo-insight bg-opacity-10 rounded-xl p-4">
+                        <h5 class="font-semibold text-amarillo-insight mb-2">
+                            Palabras clave en diseño:
+                        </h5>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Originalidad</span>
+                            <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Innovación</span>
+                            <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Utilidad</span>
+                            <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Síntesis visual</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipos de Pensamiento Creativo -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft mb-12">
+                <h4 class="text-subtitle font-heading font-semibold mb-8 text-center">
+                    Tipos de Pensamiento Creativo
+                    <span class="block text-caption text-gris-neutral font-normal mt-2">
+                        Cada tipo activa diferentes áreas cognitivas para potenciar la creatividad
+                    </span>
+                </h4>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Divergente -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-verde-crecimiento bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-verde-crecimiento text-3xl font-bold">D</span>
+                        </div>
+                        <h5 class="font-heading font-semibold mb-3 text-verde-crecimiento">Divergente</h5>
+                        <p class="text-body text-gris-profundo dark:text-gray-300 mb-4">
+                            Genera <em>múltiples soluciones</em> creativas explorando diferentes posibilidades sin límites.
+                        </p>
+                        <div class="bg-verde-crecimiento bg-opacity-10 rounded-xl p-3">
+                            <p class="text-caption font-medium text-verde-crecimiento">
+                                Concepto: Expansión de ideas
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Convergente -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-rojo-energia bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-rojo-energia text-3xl font-bold">C</span>
+                        </div>
+                        <h5 class="font-heading font-semibold mb-3 text-rojo-energia">Convergente</h5>
+                        <p class="text-body text-gris-profundo dark:text-gray-300 mb-4">
+                            Evalúa y <em>selecciona la mejor solución</em> desde múltiples opciones con criterios específicos.
+                        </p>
+                        <div class="bg-rojo-energia bg-opacity-10 rounded-xl p-3">
+                            <p class="text-caption font-medium text-rojo-energia">
+                                Concepto: Enfoque selectivo
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Lateral -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-purpura-innovacion bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-purpura-innovacion text-3xl font-bold">L</span>
+                        </div>
+                        <h5 class="font-heading font-semibold mb-3 text-purpura-innovacion">Lateral</h5>
+                        <p class="text-body text-gris-profundo dark:text-gray-300 mb-4">
+                            Busca <em>perspectivas no convencionales</em> rompiendo patrones mentales establecidos.
+                        </p>
+                        <div class="bg-purpura-innovacion bg-opacity-10 rounded-xl p-3">
+                            <p class="text-caption font-medium text-purpura-innovacion">
+                                Concepto: Ruptura de esquemas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Componentes del Pensamiento Creativo -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                <h4 class="text-subtitle font-heading font-semibold mb-8 text-center">
+                    Componentes del Pensamiento Creativo
+                    <span class="block text-caption text-gris-neutral font-normal mt-2">
+                        Cuatro dimensiones fundamentales que se combinan para generar creatividad
+                    </span>
+                </h4>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Fluidez -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-azul-calma bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-azul-calma text-2xl font-bold">F</span>
+                        </div>
+                        <h5 class="font-heading font-semibold mb-2 text-azul-calma">Fluidez</h5>
+                        <p class="text-caption text-gris-profundo dark:text-gray-300 mb-3">
+                            Capacidad de generar <strong>gran cantidad</strong> de ideas en poco tiempo.
+                        </p>
+                        <div class="bg-azul-calma bg-opacity-10 rounded-lg p-2">
+                            <p class="text-caption font-medium text-azul-calma">Cantidad → Calidad</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Flexibilidad -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-verde-crecimiento bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-verde-crecimiento text-2xl font-bold">X</span>
+                        </div>
+                        <h5 class="font-heading font-semibold mb-2 text-verde-crecimiento">Flexibilidad</h5>
+                        <p class="text-caption text-gris-profundo dark:text-gray-300 mb-3">
+                            Habilidad para <strong>cambiar de perspectiva</strong> y adaptar enfoques.
+                        </p>
+                        <div class="bg-verde-crecimiento bg-opacity-10 rounded-lg p-2">
+                            <p class="text-caption font-medium text-verde-crecimiento">Adaptabilidad mental</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Originalidad -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-amarillo-insight bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-amarillo-insight text-2xl font-bold">O</span>
+                        </div>
+                        <h5 class="font-heading font-semibold mb-2 text-amarillo-insight">Originalidad</h5>
+                        <p class="text-caption text-gris-profundo dark:text-gray-300 mb-3">
+                            Producir ideas <strong>únicas e innovadoras</strong> que se destacan.
+                        </p>
+                        <div class="bg-amarillo-insight bg-opacity-10 rounded-lg p-2">
+                            <p class="text-caption font-medium text-amarillo-insight">Unicidad conceptual</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Elaboración -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purpura-innovacion bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-purpura-innovacion text-2xl font-bold">E</span>
+                        </div>
+                        <h5 class="font-heading font-semibold mb-2 text-purpura-innovacion">Elaboración</h5>
+                        <p class="text-caption text-gris-profundo dark:text-gray-300 mb-3">
+                            Desarrollar ideas con <strong>mayor detalle</strong> y profundidad.
+                        </p>
+                        <div class="bg-purpura-innovacion bg-opacity-10 rounded-lg p-2">
+                            <p class="text-caption font-medium text-purpura-innovacion">Refinamiento progresivo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proceso del Pensamiento Creativo -->
+        <section id="proceso" class="section-spacing">
+            <h3 class="text-title font-heading font-bold text-azul-confianza dark:text-azul-claridad mb-12 text-center">
+                Las 4 Etapas del Proceso Creativo
+                <span class="block text-body text-gris-neutral font-normal mt-2">
+                    Metodología científica aplicada al diseño gráfico profesional
+                </span>
+            </h3>
+            
+            <div class="space-y-12">
+                <!-- Etapa 1: Preparación -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                    <div class="flex flex-col lg:flex-row items-start gap-8">
+                        <!-- Indicador de etapa -->
+                        <div class="flex-shrink-0">
+                            <div class="stage-preparation text-white rounded-2xl w-20 h-20 flex items-center justify-center font-bold text-2xl mb-4">
+                                01
+                            </div>
+                            <h4 class="text-subtitle font-heading font-semibold text-azul-calma">Preparación</h4>
+                            <p class="text-caption text-gris-neutral mt-1">Research phase</p>
+                        </div>
+                        
+                        <!-- Contenido -->
+                        <div class="flex-1">
+                            <div class="mb-6">
+                                <p class="text-body text-gris-profundo dark:text-gray-300 leading-relaxed">
+                                    <strong>Recopilación consciente</strong> de información, investigación exhaustiva del problema 
+                                    y acumulación de conocimientos relevantes para fundamentar decisiones de diseño.
+                                </p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <!-- Aplicación en diseño -->
+                                <div class="bg-azul-calma bg-opacity-10 rounded-xl p-6">
+                                    <h5 class="font-semibold text-azul-calma mb-4">Aplicación en Diseño Gráfico:</h5>
+                                    <ul class="space-y-2 text-caption">
+                                        <li class="flex items-start">
+                                            <span class="text-azul-calma mr-2">•</span>
+                                            <span><strong>Brief analysis:</strong> Decodificar necesidades del cliente</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-azul-calma mr-2">•</span>
+                                            <span><strong>Trend research:</strong> Investigar tendencias actuales</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-azul-calma mr-2">•</span>
+                                            <span><strong>Competitive analysis:</strong> Estudiar la competencia</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-azul-calma mr-2">•</span>
+                                            <span><strong>Visual references:</strong> Recopilar referencias visuales</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Palabras clave -->
+                                <div>
+                                    <h5 class="font-semibold text-azul-confianza mb-4">Palabras clave de esta etapa:</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-azul-calma text-white px-3 py-1 rounded-full text-caption">Investigación</span>
+                                        <span class="bg-azul-calma text-white px-3 py-1 rounded-full text-caption">Documentación</span>
+                                        <span class="bg-azul-calma text-white px-3 py-1 rounded-full text-caption">Análisis</span>
+                                        <span class="bg-azul-calma text-white px-3 py-1 rounded-full text-caption">Inmersión</span>
+                                        <span class="bg-azul-calma text-white px-3 py-1 rounded-full text-caption">Contextualización</span>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-3 bg-azul-claridad bg-opacity-10 rounded-lg">
+                                        <p class="text-caption">
+                                            <strong>Concepto clave:</strong> <em>Saturación informativa</em> - 
+                                            Absorber la máxima cantidad de información relevante antes de crear.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 2: Incubación -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                    <div class="flex flex-col lg:flex-row items-start gap-8">
+                        <div class="flex-shrink-0">
+                            <div class="stage-incubation text-white rounded-2xl w-20 h-20 flex items-center justify-center font-bold text-2xl mb-4">
+                                02
+                            </div>
+                            <h4 class="text-subtitle font-heading font-semibold text-verde-crecimiento">Incubación</h4>
+                            <p class="text-caption text-gris-neutral mt-1">Processing phase</p>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <div class="mb-6">
+                                <p class="text-body text-gris-profundo dark:text-gray-300 leading-relaxed">
+                                    Período de <strong>procesamiento inconsciente</strong> donde la mente trabaja en el problema 
+                                    sin esfuerzo consciente directo, permitiendo conexiones innovadoras.
+                                </p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-verde-crecimiento bg-opacity-10 rounded-xl p-6">
+                                    <h5 class="font-semibold text-verde-crecimiento mb-4">Técnicas para Diseñadores:</h5>
+                                    <ul class="space-y-2 text-caption">
+                                        <li class="flex items-start">
+                                            <span class="text-verde-crecimiento mr-2">•</span>
+                                            <span><strong>Free sketching:</strong> Bocetos libres sin autocrítica</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-verde-crecimiento mr-2">•</span>
+                                            <span><strong>Physical activity:</strong> Caminar o ejercitarse</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-verde-crecimiento mr-2">•</span>
+                                            <span><strong>Meditation:</strong> Relajación consciente</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-verde-crecimiento mr-2">•</span>
+                                            <span><strong>Environment change:</strong> Cambio de espacio de trabajo</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-semibold text-verde-crecimiento mb-4">Palabras clave de esta etapa:</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Pausa activa</span>
+                                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Descanso mental</span>
+                                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Inconsciente</span>
+                                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Gestación</span>
+                                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Maduración</span>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-3 bg-verde-crecimiento bg-opacity-10 rounded-lg">
+                                        <p class="text-caption">
+                                            <strong>Concepto clave:</strong> <em>Procesamiento subliminal</em> - 
+                                            El cerebro conecta información mientras no enfocamos conscientemente el problema.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 3: Iluminación -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                    <div class="flex flex-col lg:flex-row items-start gap-8">
+                        <div class="flex-shrink-0">
+                            <div class="stage-illumination text-white rounded-2xl w-20 h-20 flex items-center justify-center font-bold text-2xl mb-4">
+                                03
+                            </div>
+                            <h4 class="text-subtitle font-heading font-semibold text-amarillo-insight">Iluminación</h4>
+                            <p class="text-caption text-gris-neutral mt-1">Eureka moment</p>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <div class="mb-6">
+                                <p class="text-body text-gris-profundo dark:text-gray-300 leading-relaxed">
+                                    Momento <strong>"eureka"</strong> donde emerge la solución creativa de forma súbita e inesperada, 
+                                    resultado del procesamiento inconsciente previo.
+                                </p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-amarillo-insight bg-opacity-10 rounded-xl p-6">
+                                    <h5 class="font-semibold text-amarillo-insight mb-4">Señales de Iluminación:</h5>
+                                    <ul class="space-y-2 text-caption">
+                                        <li class="flex items-start">
+                                            <span class="text-amarillo-insight mr-2">•</span>
+                                            <span><strong>Claridad visual:</strong> Aparece una idea visual nítida</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-amarillo-insight mr-2">•</span>
+                                            <span><strong>Sensación de certeza:</strong> "Esto es perfecto"</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-amarillo-insight mr-2">•</span>
+                                            <span><strong>Conexión inesperada:</strong> Elementos se unen naturalmente</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-amarillo-insight mr-2">•</span>
+                                            <span><strong>Superación de expectativas:</strong> Resultado superior al esperado</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-semibold text-amarillo-insight mb-4">Palabras clave de esta etapa:</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Insight</span>
+                                        <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Revelación</span>
+                                        <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Epifanía</span>
+                                        <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Claridad</span>
+                                        <span class="bg-amarillo-insight text-white px-3 py-1 rounded-full text-caption">Síntesis</span>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-3 bg-amarillo-insight bg-opacity-10 rounded-lg">
+                                        <p class="text-caption">
+                                            <strong>Concepto clave:</strong> <em>Convergencia súbita</em> - 
+                                            Todas las piezas del rompecabezas creativo encajan instantáneamente.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 4: Verificación -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                    <div class="flex flex-col lg:flex-row items-start gap-8">
+                        <div class="flex-shrink-0">
+                            <div class="stage-verification text-white rounded-2xl w-20 h-20 flex items-center justify-center font-bold text-2xl mb-4">
+                                04
+                            </div>
+                            <h4 class="text-subtitle font-heading font-semibold text-purpura-innovacion">Verificación</h4>
+                            <p class="text-caption text-gris-neutral mt-1">Validation phase</p>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <div class="mb-6">
+                                <p class="text-body text-gris-profundo dark:text-gray-300 leading-relaxed">
+                                    <strong>Evaluación crítica</strong>, refinamiento y desarrollo de la idea para asegurar 
+                                    su viabilidad, efectividad y aplicabilidad real.
+                                </p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-purpura-innovacion bg-opacity-10 rounded-xl p-6">
+                                    <h5 class="font-semibold text-purpura-innovacion mb-4">Proceso de Verificación:</h5>
+                                    <ul class="space-y-2 text-caption">
+                                        <li class="flex items-start">
+                                            <span class="text-purpura-innovacion mr-2">•</span>
+                                            <span><strong>Prototyping:</strong> Crear prototipos o mockups</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-purpura-innovacion mr-2">•</span>
+                                            <span><strong>Client feedback:</strong> Obtener retroalimentación</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-purpura-innovacion mr-2">•</span>
+                                            <span><strong>Iteration:</strong> Iterar y mejorar la propuesta</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-purpura-innovacion mr-2">•</span>
+                                            <span><strong>Technical validation:</strong> Validar viabilidad técnica</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-semibold text-purpura-innovacion mb-4">Palabras clave de esta etapa:</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Validación</span>
+                                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Refinamiento</span>
+                                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Iteración</span>
+                                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Evaluación</span>
+                                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Implementación</span>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-3 bg-purpura-innovacion bg-opacity-10 rounded-lg">
+                                        <p class="text-caption">
+                                            <strong>Concepto clave:</strong> <em>Optimización iterativa</em> - 
+                                            Perfeccionar la idea mediante ciclos de prueba y mejora continua.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Casos Prácticos Resueltos -->
+        <section id="ejemplos" class="section-spacing">
+            <h3 class="text-title font-heading font-bold text-azul-confianza dark:text-azul-claridad mb-12 text-center">
+                Casos Prácticos Resueltos Paso a Paso
+                <span class="block text-body text-gris-neutral font-normal mt-2">
+                    Aplicación real del proceso creativo en proyectos de diseño gráfico
+                </span>
+            </h3>
+
+            <!-- Caso 1: Rediseño de Logo -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft mb-12">
+                <div class="border-l-4 border-azul-confianza pl-6 mb-8">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 bg-azul-confianza rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold">C</span>
+                        </div>
+                        <h4 class="text-subtitle font-heading font-semibold">
+                            Caso 1: Rediseño de Logo para Cafetería "Aroma"
+                        </h4>
+                    </div>
+                    <p class="text-body text-gris-profundo dark:text-gray-300">
+                        Una cafetería local necesita modernizar su imagen para atraer a jóvenes profesionales 
+                        y diferenciarse de cadenas comerciales.
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Preparación -->
+                    <div class="stage-preparation rounded-2xl p-6 text-white">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
+                                <span class="font-bold text-xl">01</span>
+                            </div>
+                            <div>
+                                <h5 class="font-heading font-bold text-xl">Preparación</h5>
+                                <p class="text-blue-100 text-caption">Research & Analysis Phase</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h6 class="font-semibold mb-3">Investigación Realizada:</h6>
+                                <ul class="space-y-2 text-body">
+                                    <li class="flex items-start">
+                                        <span class="text-blue-200 mr-2">▸</span>
+                                        <span><strong>Análisis demográfico:</strong> Profesionales 25-40 años, ingresos medios-altos</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-blue-200 mr-2">▸</span>
+                                        <span><strong>Estudio competitivo:</strong> Starbucks (corporativo), Dunkin' (económico), locales (artesanal)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-blue-200 mr-2">▸</span>
+                                        <span><strong>Tendencias visuales:</strong> Minimalismo, tipografías sin serifas, colores tierra</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-blue-200 mr-2">▸</span>
+                                        <span><strong>Historia de marca:</strong> 15 años operando, reputación por café artesanal</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h6 class="font-semibold mb-3">Palabras Clave Identificadas:</h6>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-caption">Autenticidad</span>
+                                    <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-caption">Comunidad</span>
+                                    <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-caption">Artesanal</span>
+                                    <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-caption">Profesional</span>
+                                    <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-caption">Calidez</span>
+                                </div>
+                                <div class="bg-white bg-opacity-10 rounded-xl p-3">
+                                    <p class="text-caption">
+                                        <strong>Insight inicial:</strong> Los clientes buscan un "tercer lugar" entre casa y trabajo 
+                                        donde sentirse parte de una comunidad auténtica.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Incubación -->
+                    <div class="stage-incubation rounded-2xl p-6 text-white">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
+                                <span class="font-bold text-xl">02</span>
+                            </div>
+                            <div>
+                                <h5 class="font-heading font-bold text-xl">Incubación</h5>
+                                <p class="text-green-100 text-caption">Creative Processing Phase</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h6 class="font-semibold mb-3">Actividades de Exploración:</h6>
+                                <ul class="space-y-2 text-body">
+                                    <li class="flex items-start">
+                                        <span class="text-green-200 mr-2">▸</span>
+                                        <span><strong>Inmersión etnográfica:</strong> 3 horas observando flujo de clientes</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-green-200 mr-2">▸</span>
+                                        <span><strong>Sketching libre:</strong> 50 bocetos sin autocrítica en 30 minutos</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-green-200 mr-2">▸</span>
+                                        <span><strong>Pausa activa:</strong> Caminar 20 minutos escuchando jazz ambient</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-green-200 mr-2">▸</span>
+                                        <span><strong>Conversación informal:</strong> Diálogo con baristas sobre filosofía del café</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h6 class="font-semibold mb-3">Técnicas de Procesamiento:</h6>
+                                <div class="space-y-3">
+                                    <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                                        <p class="text-caption">
+                                            <strong>Mind mapping sensorial:</strong> Conectar aromas, sonidos, texturas y sensaciones 
+                                            con posibles elementos visuales.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                                        <p class="text-caption">
+                                            <strong>Analogías visuales:</strong> Explorar metáforas como "ondas de aroma", 
+                                            "círculos de conversación", "puntos de encuentro".
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Iluminación -->
+                    <div class="stage-illumination rounded-2xl p-6 text-white">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
+                                <span class="font-bold text-xl">03</span>
+                            </div>
+                            <div>
+                                <h5 class="font-heading font-bold text-xl">Iluminación</h5>
+                                <p class="text-yellow-100 text-caption">Eureka Moment</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-10 rounded-2xl p-6">
+                            <div class="text-center mb-6">
+                                <div class="w-16 h-16 bg-white bg-opacity-20 rounded-3xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-4xl font-bold">I</span>
+                                </div>
+                                <h6 class="font-heading font-bold text-2xl mb-2">
+                                    "Las ondas del vapor conectan personas"
+                                </h6>
+                                <p class="text-body-large mb-4">
+                                    Momento de insight: Observando el vapor del café formar ondas concéntricas similares 
+                                    a las ondas de radio que conectan personas.
+                                </p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h6 class="font-semibold mb-3">Concepto Central:</h6>
+                                    <p class="text-body mb-4">
+                                        La cafetería como <strong>punto de conexión social</strong> donde las conversaciones 
+                                        fluyen naturalmente como el aroma del café.
+                                    </p>
+                                    <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                                        <p class="text-caption">
+                                            <strong>Metáfora visual:</strong> Ondas concéntricas que representan tanto el vapor 
+                                            como las conexiones humanas que se generan en el espacio.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h6 class="font-semibold mb-3">Elementos Visuales:</h6>
+                                    <ul class="space-y-2 text-body">
+                                        <li>• <strong>Forma:</strong> Círculos concéntricos estilizados</li>
+                                        <li>• <strong>Tipografía:</strong> Sans-serif cálida y legible</li>
+                                        <li>• <strong>Color:</strong> Terracota (calidez) + azul profundo (confianza)</li>
+                                        <li>• <strong>Composición:</strong> Equilibrio dinámico</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verificación -->
+                    <div class="stage-verification rounded-2xl p-6 text-white">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
+                                <span class="font-bold text-xl">04</span>
+                            </div>
+                            <div>
+                                <h5 class="font-heading font-bold text-xl">Verificación</h5>
+                                <p class="text-purple-100 text-caption">Testing & Refinement</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h6 class="font-semibold mb-3">Proceso de Validación:</h6>
+                                <ul class="space-y-2 text-body">
+                                    <li class="flex items-start">
+                                        <span class="text-purple-200 mr-2">▸</span>
+                                        <span><strong>Desarrollo iterativo:</strong> 3 versiones del logo explorando variaciones</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-purple-200 mr-2">▸</span>
+                                        <span><strong>Focus group:</strong> 12 personas del target evaluando opciones</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-purple-200 mr-2">▸</span>
+                                        <span><strong>Ajustes técnicos:</strong> Optimización para diferentes tamaños</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-purple-200 mr-2">▸</span>
+                                        <span><strong>Mockups aplicados:</strong> Tazas, fachada, tarjetas, uniformes</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h6 class="font-semibold mb-3">Resultados Medibles:</h6>
+                                <div class="space-y-3">
+                                    <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                                        <p class="text-caption">
+                                            <strong>Reconocimiento de marca:</strong> Incremento del 40% en recordación 
+                                            espontánea en test post-implementación.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                                        <p class="text-caption">
+                                            <strong>Percepción de calidad:</strong> 65% de encuestados asoció la nueva imagen 
+                                            con "café premium" vs. 23% anterior.
+                                        </p>
+                                    </div>
+                                    <div class="bg-verde-crecimiento bg-opacity-20 rounded-lg p-3">
+                                        <p class="text-caption font-semibold">
+                                            ✅ Logo minimalista con ondas estilizadas genera conexión emocional 
+                                            y diferenciación efectiva en el mercado.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caso 2: Campaña App de Meditación -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                <div class="border-l-4 border-purpura-innovacion pl-6 mb-8">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 bg-purpura-innovacion rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold">M</span>
+                        </div>
+                        <h4 class="text-subtitle font-heading font-semibold">
+                            Caso 2: Campaña Visual para App "Mindful Moments"
+                        </h4>
+                    </div>
+                    <p class="text-body text-gris-profundo dark:text-gray-300">
+                        Startup necesita campaña visual que transmita calma, modernidad y accesibilidad 
+                        para el launch de una app de meditación de 3 minutos.
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Preparación -->
+                    <div class="stage-preparation rounded-2xl p-6 text-white">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                                <span class="font-bold">01</span>
+                            </div>
+                            <h5 class="font-heading font-bold">Preparación - Research Profundo</h5>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 text-caption">
+                            <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                                <strong>Target Research:</strong> Millennials estresados (26-35), trabajadores de oficina, 
+                                ingresos medios, poco tiempo libre, alta conectividad digital.
+                            </div>
+                            <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                                <strong>Análisis Competitivo:</strong> Headspace (amigable), Calm (sereno), 
+                                Insight Timer (espiritual). Gap: meditación ultra-rápida personalizada.
+                            </div>
+                            <div class="bg-white bg-opacity-10 rounded-lg p-3">
+                                <strong>Psicología del Color:</strong> Azul/verde calman el sistema nervioso, 
+                                gradientes suaves reducen ansiedad visual.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Las otras etapas continúan con el mismo formato... -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="stage-incubation rounded-xl p-4 text-white text-center">
+                            <div class="font-bold mb-2">02 - Incubación</div>
+                            <p class="text-caption">
+                                Experimentación con texturas orgánicas, sonidos naturales durante sketching, 
+                                práctica personal de meditación para entender UX.
+                            </p>
+                        </div>
+                        <div class="stage-illumination rounded-xl p-4 text-white text-center">
+                            <div class="font-bold mb-2">03 - Iluminación</div>
+                            <p class="text-caption">
+                                INSIGHT: "3 minutos = 3 respiraciones profundas visuales" - Formas orgánicas que 
+                                simulan expansión pulmonar con gradientes fluidos.
+                            </p>
+                        </div>
+                        <div class="stage-verification rounded-xl p-4 text-white text-center">
+                            <div class="font-bold mb-2">04 - Verificación</div>
+                            <p class="text-caption">
+                                A/B testing, animaciones sutiles, adaptación responsive. 
+                                Resultado: 15K descargas primera semana, CTR +65%.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicios Prácticos -->
+        <section id="practica" class="section-spacing">
+            <h3 class="text-title font-heading font-bold text-azul-confianza dark:text-azul-claridad mb-12 text-center">
+                Ejercicios Prácticos para Estudiantes
+                <span class="block text-body text-gris-neutral font-normal mt-2">
+                    Aplica las 4 etapas del proceso creativo en proyectos reales
+                </span>
+            </h3>
+            
+            <!-- Instrucciones -->
+            <div class="gradient-primary text-white rounded-2xl p-8 mb-12">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center">
+                        <span class="text-4xl font-bold">I</span>
+                    </div>
+                    <div>
+                        <h4 class="text-subtitle font-heading font-semibold">
+                            Instrucciones de Entrega
+                        </h4>
+                        <p class="text-blue-200 text-body">Metodología de trabajo y criterios de evaluación</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h5 class="font-semibold mb-4">Proceso de Documentación:</h5>
+                        <ul class="space-y-2 text-body">
+                            <li>• <strong>Etapa 1:</strong> Evidencias de research (screenshots, fotos, notas)</li>
+                            <li>• <strong>Etapa 2:</strong> Bocetos de proceso, registro de técnicas usadas</li>
+                            <li>• <strong>Etapa 3:</strong> Descripción detallada del momento insight</li>
+                            <li>• <strong>Etapa 4:</strong> Iteraciones, feedback y propuesta final</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-4">Especificaciones Técnicas:</h5>
+                        <div class="bg-white bg-opacity-20 rounded-xl p-4">
+                            <p class="text-body">
+                                <strong>Entrega:</strong> Documento PDF con proceso completo + archivos de diseño<br>
+                                <strong>Tiempo:</strong> 3 horas por ejercicio<br>
+                                <strong>Formato:</strong> A4, máximo 8 páginas por caso<br>
+                                <strong>Resolución:</strong> Mockups en alta calidad (300 DPI)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 1 -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft mb-12">
+                <div class="border-l-4 border-verde-crecimiento pl-6 mb-8">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 bg-verde-crecimiento rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold">S</span>
+                        </div>
+                        <h4 class="text-subtitle font-heading font-semibold">
+                            Ejercicio 1: Identidad Visual para Festival "Sonidos Urbanos"
+                        </h4>
+                    </div>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Brief del Cliente -->
+                    <div class="lg:col-span-2">
+                        <h5 class="font-heading font-semibold mb-4 text-verde-crecimiento">
+                            Brief Detallado del Cliente:
+                        </h5>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
+                                <div class="grid md:grid-cols-2 gap-4 text-caption">
+                                    <div>
+                                        <p><strong>Evento:</strong> Festival "Sonidos Urbanos" - 3 días consecutivos</p>
+                                        <p><strong>Ubicación:</strong> Parque Central (área verde urbana)</p>
+                                        <p><strong>Fecha:</strong> 15-17 Marzo 2025</p>
+                                        <p><strong>Capacidad:</strong> 5,000 personas por día</p>
+                                    </div>
+                                    <div>
+                                        <p><strong>Presupuesto:</strong> Medio-bajo (startup cultural)</p>
+                                        <p><strong>Alcance:</strong> Regional con aspiración nacional</p>
+                                        <p><strong>Modelo:</strong> Tickets + sponsors + food trucks</p>
+                                        <p><strong>Diferenciador:</strong> Música independiente + arte urbano</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
+                                <h6 class="font-semibold mb-2">Target Audience & Psychographics:</h6>
+                                <div class="grid md:grid-cols-2 gap-4 text-caption">
+                                    <div>
+                                        <p><strong>Demográfico:</strong> 18-30 años, estudiantes y jóvenes profesionales</p>
+                                        <p><strong>Comportamiento:</strong> Buscan experiencias auténticas, no masivas</p>
+                                        <p><strong>Valores:</strong> Autenticidad, diversidad, expresión libre, sostenibilidad</p>
+                                    </div>
+                                    <div>
+                                        <p><strong>Géneros musicales:</strong> Indie rock, folk experimental, reggae, hip-hop underground</p>
+                                        <p><strong>Inspiración:</strong> Festivales como Coachella (estética) pero Primavera Sound (curaduría)</p>
+                                        <p><strong>Anti-referencia:</strong> Eventos comerciales masivos sin alma</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Entregables -->
+                    <div>
+                        <h5 class="font-heading font-semibold mb-4 text-amarillo-insight">
+                            Entregables Específicos:
+                        </h5>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-verde-crecimiento mt-1">✓</span>
+                                <span><strong>Logo principal</strong> - Versiones horizontal, vertical, monocromática</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-verde-crecimiento mt-1">✓</span>
+                                <span><strong>Paleta cromática</strong> - Justificación psicológica de cada color</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-verde-crecimiento mt-1">✓</span>
+                                <span><strong>Sistema tipográfico</strong> - Jerarquía completa con casos de uso</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-verde-crecimiento mt-1">✓</span>
+                                <span><strong>Poster promocional</strong> - Formato A2, aplicación del sistema</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-verde-crecimiento mt-1">✓</span>
+                                <span><strong>Pulsera de acceso</strong> - Mockup realista, consideración de producción</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-verde-crecimiento bg-opacity-10 rounded-xl">
+                            <h6 class="font-semibold text-verde-crecimiento mb-2">Desafío Creativo Central:</h6>
+                            <p class="text-caption">
+                                ¿Cómo crear una identidad que capture la <strong>esencia urbana auténtica</strong> 
+                                y la <strong>diversidad musical</strong>, diferenciándose de festivales masivos comerciales, 
+                                mientras mantiene profesionalismo y escalabilidad?
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Palabras clave para inspirar -->
+                <div class="mt-8 p-6 bg-verde-crecimiento bg-opacity-5 rounded-xl">
+                    <h6 class="font-semibold text-verde-crecimiento mb-3">Palabras Clave para Proceso Creativo:</h6>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Underground</span>
+                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Autenticidad</span>
+                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Diversidad</span>
+                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Urbano</span>
+                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Comunidad</span>
+                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Independiente</span>
+                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Expresión libre</span>
+                        <span class="bg-verde-crecimiento text-white px-3 py-1 rounded-full text-caption">Conexión</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 2 -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 elevation-soft">
+                <div class="border-l-4 border-purpura-innovacion pl-6 mb-8">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 bg-purpura-innovacion rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold">T</span>
+                        </div>
+                        <h4 class="text-subtitle font-heading font-semibold">
+                            Ejercicio 2: Campaña Digital para ONG "Tierra Nueva"
+                        </h4>
+                    </div>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <h5 class="font-heading font-semibold mb-4 text-purpura-innovacion">
+                            Brief de la Organización:
+                        </h5>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
+                                <h6 class="font-semibold mb-3">Contexto del Proyecto:</h6>
+                                <div class="grid md:grid-cols-2 gap-4 text-caption">
+                                    <div>
+                                        <p><strong>ONG:</strong> "Tierra Nueva" - 8 años de experiencia</p>
+                                        <p><strong>Misión:</strong> Educación ambiental práctica en comunidades</p>
+                                        <p><strong>Campaña:</strong> "30 días, 30 acciones verdes"</p>
+                                        <p><strong>Meta:</strong> 1000 familias participantes activas</p>
+                                    </div>
+                                    <div>
+                                        <p><strong>Problema:</strong> Baja conciencia ambiental práctica</p>
+                                        <p><strong>Oportunidad:</strong> Incremento de interés post-pandemia</p>
+                                        <p><strong>Tono requerido:</strong> Motivacional, no alarmista</p>
+                                        <p><strong>Restricciones:</strong> Presupuesto limitado, solo medios digitales</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
+                                <h6 class="font-semibold mb-2">Target & Behavioral Insights:</h6>
+                                <div class="text-caption space-y-2">
+                                    <p><strong>Perfil primario:</strong> Familias con hijos 6-15 años, clase media, barrios de Lima</p>
+                                    <p><strong>Comportamiento:</strong> Uso intensivo de redes sociales, buscan contenido educativo para hijos</p>
+                                    <p><strong>Motivadores:</strong> Bienestar familiar, ser ejemplo para hijos, sentido de comunidad</p>
+                                    <p><strong>Barreras:</strong> "No tengo tiempo", "Es muy complicado", "No veo el impacto real"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h5 class="font-heading font-semibold mb-4 text-amarillo-insight">
+                            Entregables Digitales:
+                        </h5>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-purpura-innovacion mt-1">✓</span>
+                                <span><strong>Concepto visual de campaña</strong> - Filosofía y elementos centrales</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-purpura-innovacion mt-1">✓</span>
+                                <span><strong>Serie 5 posts Instagram</strong> - Formato cuadrado, optimizados para engagement</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-purpura-innovacion mt-1">✓</span>
+                                <span><strong>Banner Facebook</strong> - Dimensiones específicas, llamada a la acción clara</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-purpura-innovacion mt-1">✓</span>
+                                <span><strong>Infografía educativa</strong> - 30 acciones verdes, fácil lectura móvil</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-caption">
+                                <span class="text-purpura-innovacion mt-1">✓</span>
+                                <span><strong>Storytelling visual</strong> - Narrativa para contenido semanal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-purpura-innovacion bg-opacity-10 rounded-xl">
+                            <h6 class="font-semibold text-purpura-innovacion mb-2">Reto de Transformación:</h6>
+                            <p class="text-caption">
+                                ¿Cómo convertir el reciclaje de una <strong>"obligación aburrida"</strong> en una 
+                                <strong>actividad familiar gratificante</strong> que genere engagement genuino y 
+                                acción sostenida en redes sociales?
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-6 bg-purpura-innovacion bg-opacity-5 rounded-xl">
+                    <h6 class="font-semibold text-purpura-innovacion mb-3">Palabras Clave Estratégicas:</h6>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Transformación</span>
+                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Familia</span>
+                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Simplicidad</span>
+                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Impacto visible</span>
+                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Comunidad</span>
+                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Esperanza</span>
+                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Acción positiva</span>
+                        <span class="bg-purpura-innovacion text-white px-3 py-1 rounded-full text-caption">Orgullo familiar</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gradient-primary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mr-6">
+                        <span class="text-azul-confianza text-2xl font-black">S</span>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-subtitle font-heading font-bold">SENATI 2025</h3>
+                        <p class="text-blue-200 text-body">Formando profesionales de excelencia</p>
+                    </div>
+                </div>
+                
+                <div class="border-t border-blue-600 pt-8 mb-8">
+                    <p class="text-body-large font-semibold">INSTRUCTOR: GUNAR CASTRO IÑIGO</p>
+                    <p class="text-blue-200 text-body mt-1">Carrera: Diseño Gráfico Digital - Módulo: Pensamiento Crítico</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-15 rounded-2xl p-8 max-w-3xl mx-auto backdrop-blur-sm">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-3">
+                            <span class="text-white font-bold text-xl">R</span>
+                        </div>
+                        <span class="text-amarillo-insight font-heading font-bold text-body-large">Reflexión Final</span>
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center ml-3">
+                            <span class="text-white font-bold text-xl">F</span>
+                        </div>
+                    </div>
+                    <p class="text-body-large italic leading-relaxed">
+                        "La creatividad no es un talento. Es una forma de operar. 
+                        <span class="text-amarillo-insight font-semibold">Cada día elige ser creativo</span>, 
+                        porque el mundo necesita tu perspectiva única."
+                    </p>
+                    <p class="text-caption text-blue-200 mt-4 font-medium">- John Cleese, Creatividad & Innovación</p>
+                    
+                    <div class="mt-6 pt-4 border-t border-white border-opacity-20">
+                        <p class="text-caption text-blue-100">
+                            <strong>Recuerda:</strong> El pensamiento crítico y creativo son habilidades que se desarrollan con 
+                            práctica consciente. Cada proyecto es una oportunidad para fortalecer estos procesos mentales.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection con transiciones suaves
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Mobile menu toggle con animación suave
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling mejorado para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Cerrar menú móvil automáticamente
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Efectos de scroll del header con parallax sutil
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(30, 58, 138, 0.25)';
+            } else {
+                header.style.boxShadow = '0 4px 12px rgba(30, 58, 138, 0.25)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Animación de elementos al entrar en viewport
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar observador a elementos con animación
+        document.querySelectorAll('.elevation-soft').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
